@@ -2,10 +2,12 @@
 
 Backend REST API for **DevConnect** (**Group B**), built with Spring Boot and Spring Data JPA. Implements the **Developer** and **Project** modules end-to-end with DTO boundaries, service-layer validation and mapping, JPA repositories, and relational persistence.
 
+```md
 ## Group Information
 
 - **Group:** Group B
-- **Members:** `<Member 1 Name>`, `<Member 2 Name>`, `<Member 3 Name>` *(update with your team's names/roll numbers before submission)*
+- **Repository owner:** Aswin Babu ([@aswinofficial81](https://github.com/aswinofficial81))
+```
 
 ## Technologies Used
 
@@ -23,9 +25,12 @@ Backend REST API for **DevConnect** (**Group B**), built with Spring Boot and Sp
 
 ### 1. PostgreSQL Setup
 `src/main/resources/application.properties` uses environment variables with local defaults so no credentials are committed:
-- **URL:** `${DB_URL:jdbc:postgresql://localhost:5432/devconnectB}`
-- **Username:** `${DB_USERNAME:devconnect_b}`
-- **Password:** `${DB_PASSWORD:}` (must be provided via `DB_PASSWORD` environment variable before starting the app)
+```cmd
+set "DB_URL=jdbc:postgresql://localhost:5432/devconnect"
+set "DB_USERNAME=devconnect_b"
+set "DB_PASSWORD=your_password"
+call .\mvnw.cmd spring-boot:run
+```
 
 Example PostgreSQL initialization:
 ```sql
@@ -44,6 +49,9 @@ Health check:
 - `GET http://localhost:8080/health`
 - `GET http://localhost:8080/api/v1/status`
 
+```md
+The root URL `http://localhost:8080/` is not mapped; a 404 response at the root does not indicate that the API server is down.
+```
 ---
 
 ## Developer API Endpoints (`/api/v1/developers`)
